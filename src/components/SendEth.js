@@ -4,8 +4,18 @@ import { ethers } from 'ethers';
 import { BalancesContext } from '../context/BalancesContext';
 import { toast } from 'sonner';
 
+const nativeCurrencies = {
+  1: 'ETH',
+  56: 'BNB',
+  137: 'MATIC',
+  42161: 'ETH',
+  10: 'ETH',
+  11155111: 'ETH',
+  97: 'BNB',
+};
+
 const SendEth = () => {
-  const { address, isConnected } = useAccount();
+  const { isConnected } = useAccount();
   const { data: walletClient } = useWalletClient();
   const { nativeBalance, tokenBalances, loading } = useContext(BalancesContext);
 
@@ -14,7 +24,6 @@ const SendEth = () => {
   const [selectedToken, setSelectedToken] = useState('NATIVE'); 
   const [status, setStatus] = useState('');
   const [nativeCurrency, setNativeCurrency] = useState(''); 
-  const [chainId, setChainId] = useState(null); 
 
 
   const [gasOption, setGasOption] = useState('medium');
@@ -23,21 +32,10 @@ const SendEth = () => {
   const [estimatedGasLimit, setEstimatedGasLimit] = useState(null);
   const [customGasLimit, setCustomGasLimit] = useState('');
 
-  const nativeCurrencies = {
-    1: 'ETH',
-    56: 'BNB',
-    137: 'MATIC',
-    42161: 'ETH',
-    10: 'ETH',
-    11155111: 'ETH',
-    97: 'BNB',
-  };
-
   useEffect(() => {
     if (!walletClient) return;
     (async () => {
       const cid = walletClient.chain.id;
-      setChainId(cid);
       setNativeCurrency(nativeCurrencies[cid] || 'NATIVE');
     })();
   }, [walletClient]);
